@@ -465,6 +465,7 @@ function calc(){
 
 /* ---------- 2 upload ---------- */
 const OK=['obj','mtl','rvt','ifc','dwg','png','jpg','jpeg'];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function handleFiles(list){
   const files=[...list].map(f=>({name:f.name,size:f.size}));
   if(!files.length) return;
@@ -474,12 +475,12 @@ function handleFiles(list){
   files.forEach((f,i)=>{
     const ext=exts[i], mb=f.size/1048576;
     const el=document.createElement('div');el.className='file';
-    el.innerHTML=`<span class="ext">${ext.toUpperCase()}</span><span class="name"></span><span class="dim mono">${mb<1?(f.size/1024).toFixed(0)+' KB':mb.toFixed(1)+' MB'}</span><div class="bar"><i></i></div>`;
+    el.innerHTML=`<span class="ext">${esc(ext.toUpperCase())}</span><span class="name"></span><span class="dim mono">${mb<1?(f.size/1024).toFixed(0)+' KB':mb.toFixed(1)+' MB'}</span><div class="bar"><i></i></div>`;
     el.querySelector('.name').textContent=f.name;
     box.appendChild(el);
     setTimeout(()=>el.querySelector('i').style.width='100%',80+i*150);
-    if(!OK.includes(ext)) msgs.push(['bad',`✗ ${f.name}: this format is not supported. Export as OBJ, RVT, IFC or DWG.`]);
-    else if(mb>500) msgs.push(['bad',`✗ ${f.name} is larger than 500 MB. Split the model or send a ZIP link.`]);
+    if(!OK.includes(ext)) msgs.push(['bad',`✗ ${esc(f.name)}: this format is not supported. Export as OBJ, RVT, IFC or DWG.`]);
+    else if(mb>500) msgs.push(['bad',`✗ ${esc(f.name)} is larger than 500 MB. Split the model or send a ZIP link.`]);
     else if(['obj','rvt','ifc','dwg'].includes(ext)) valid=true;
   });
   if(exts.includes('obj')&&!exts.includes('mtl')) msgs.push(['warn','! OBJ file found without its .mtl material file. The model will load in grey. Add the .mtl to keep materials.']);
