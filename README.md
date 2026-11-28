@@ -1,7 +1,12 @@
 # SPATIA prototype
 
+**Live demo:** https://spatia-bice.vercel.app
+
 Class prototype for SPATIA, a VR focus-group service for spatial design.
 There is no backend. Data is mock data (`src/lib/data.ts`) plus the browser's localStorage (`src/lib/store.ts`).
+
+> This was a class project and nothing more. It is public so anyone can read it, fork it, copy from it
+> or ignore it: no support, no roadmap, no warranty. MIT licensed, do what you like with it.
 
 ## Run it
 
@@ -45,3 +50,8 @@ The prototype clock starts at Friday 6 November 2026, 14:00. "Reset demo data" o
 To open the app on your phone, run `npm run dev -- -H 0.0.0.0` and visit `http://<your-laptop-ip>:3000/app` on the same Wi-Fi.
 
 Shared code: `src/lib/building.ts` (building, issues, projects), `src/lib/studioStore.ts` (synced state), `src/components/three/BuildingScene.tsx` (3D), `src/components/arch/parts.tsx` (panels used by both app and studio).
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). This was a class project and nothing more: it is published for anyone to
+use, fork or copy as they like, with no support and no warranty.
